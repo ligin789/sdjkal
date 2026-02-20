@@ -1,0 +1,13 @@
+export const SELECT_PROCESS = 'SELECT_PROCESS';
+export const ADD_PROCESS = 'ADD_PROCESS';
+export const DELETE_PROCESS = 'DELETE_PROCESS';
+export const RENAME_PROCESS = 'RENAME_PROCESS';
+export const SELECT_NODE = 'SELECT_NODE';
+export const UPDATE_NODES = 'UPDATE_NODES';
+export const UPDATE_EDGES = 'UPDATE_EDGES';
+export const UPDATE_NODE = 'UPDATE_NODE';
+export const ADD_NODE = 'ADD_NODE';
+export const DELETE_NODE = 'DELETE_NODE';
+export const ADD_EDGE = 'ADD_EDGE';
+export const DELETE_EDGE = 'DELETE_EDGE';
+export const UPDATE_PROCESS_FROM_JSON = 'UPDATE_PROCESS_FROM_JSON';

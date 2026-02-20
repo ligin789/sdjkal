@@ -1,0 +1,123 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 16% 12%;
+    --foreground: 210 20% 90%;
+
+    --card: 220 16% 15%;
+    --card-foreground: 210 20% 90%;
+
+    --popover: 220 16% 15%;
+    --popover-foreground: 210 20% 90%;
+
+    --primary: 174 60% 50%;
+    --primary-foreground: 220 16% 8%;
+
+    --secondary: 220 14% 20%;
+    --secondary-foreground: 210 20% 80%;
+
+    --muted: 220 14% 18%;
+    --muted-foreground: 215 15% 55%;
+
+    --accent: 174 60% 50%;
+    --accent-foreground: 220 16% 8%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 14% 22%;
+    --input: 220 14% 22%;
+    --ring: 174 60% 50%;
+
+    --radius: 0.5rem;
+
+    --panel-bg: 220 16% 13%;
+    --panel-header: 220 16% 16%;
+    --panel-border: 220 14% 20%;
+    --node-entry: 142 50% 45%;
+    --node-task: 210 60% 55%;
+    --node-gateway: 38 80% 55%;
+    --node-exit: 0 60% 55%;
+    --success: 142 50% 45%;
+    --warning: 38 80% 55%;
+
+    --sidebar-background: 220 16% 11%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 174 60% 50%;
+    --sidebar-primary-foreground: 220 16% 8%;
+    --sidebar-accent: 220 14% 18%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 220 14% 20%;
+    --sidebar-ring: 174 60% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Roboto', 'Inter', system-ui, sans-serif;
+  }
+  code, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+/* React Flow overrides */
+.react-flow__background {
+  background-color: hsl(220 16% 12%) !important;
+}
+.react-flow__minimap {
+  background-color: hsl(220 16% 15%) !important;
+  border: 1px solid hsl(220 14% 22%) !important;
+  border-radius: 0.5rem;
+}
+.react-flow__controls {
+  border: 1px solid hsl(220 14% 22%) !important;
+  border-radius: 0.5rem;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background-color: hsl(220 16% 18%) !important;
+  border-bottom: 1px solid hsl(220 14% 22%) !important;
+  fill: hsl(210 20% 70%) !important;
+}
+.react-flow__controls-button:hover {
+  background-color: hsl(220 16% 22%) !important;
+}
+.react-flow__edge-path {
+  stroke: hsl(210 20% 40%) !important;
+  stroke-width: 2;
+}
+.react-flow__edge.selected .react-flow__edge-path {
+  stroke: hsl(174 60% 50%) !important;
+}
+.react-flow__handle {
+  width: 8px !important;
+  height: 8px !important;
+  background-color: hsl(174 60% 50%) !important;
+  border: 2px solid hsl(220 16% 12%) !important;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(220 14% 25%);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(220 14% 32%);
+}

@@ -1,0 +1,161 @@
+import { Process } from '../types/process';
+
+export const mockProcesses: Process[] = [
+  {
+    id: 'proc-1',
+    name: 'Order Processing',
+    processFlow: {
+      nodes: [
+        {
+          id: 'node-1',
+          type: 'ENTRY',
+          name: 'Start',
+          position: { x: 50, y: 200 },
+          config: { trigger: 'manual' },
+          style: { width: 120, height: 50, borderRadius: 25 },
+        },
+        {
+          id: 'node-2',
+          type: 'TASK',
+          name: 'Validate Order',
+          position: { x: 250, y: 200 },
+          config: { service: 'orderService', method: 'validate' },
+          style: { width: 160, height: 60, borderRadius: 8 },
+        },
+        {
+          id: 'node-3',
+          type: 'GATEWAY_EXCLUSIVE',
+          name: 'Is Valid?',
+          position: { x: 500, y: 200 },
+          config: {},
+          style: { width: 80, height: 80, borderRadius: 0 },
+        },
+        {
+          id: 'node-4',
+          type: 'TASK',
+          name: 'Process Payment',
+          position: { x: 700, y: 120 },
+          config: { service: 'paymentService', method: 'charge' },
+          style: { width: 160, height: 60, borderRadius: 8 },
+        },
+        {
+          id: 'node-5',
+          type: 'TASK',
+          name: 'Reject Order',
+          position: { x: 700, y: 300 },
+          config: { service: 'orderService', method: 'reject' },
+          style: { width: 160, height: 60, borderRadius: 8 },
+        },
+        {
+          id: 'node-6',
+          type: 'EXIT',
+          name: 'End',
+          position: { x: 950, y: 200 },
+          config: {},
+          style: { width: 120, height: 50, borderRadius: 25 },
+        },
+      ],
+      edges: [
+        { id: 'e1-2', source: 'node-1', target: 'node-2' },
+        { id: 'e2-3', source: 'node-2', target: 'node-3' },
+        { id: 'e3-4', source: 'node-3', target: 'node-4', condition: 'valid === true' },
+        { id: 'e3-5', source: 'node-3', target: 'node-5', condition: 'valid === false' },
+        { id: 'e4-6', source: 'node-4', target: 'node-6' },
+        { id: 'e5-6', source: 'node-5', target: 'node-6' },
+      ],
+    },
+    children: [
+      {
+        id: 'proc-1-1',
+        name: 'Payment Sub-Process',
+        processFlow: {
+          nodes: [
+            {
+              id: 'sp-1',
+              type: 'ENTRY',
+              name: 'Start Payment',
+              position: { x: 50, y: 150 },
+              config: {},
+              style: { width: 120, height: 50, borderRadius: 25 },
+            },
+            {
+              id: 'sp-2',
+              type: 'GATEWAY_PARALLEL',
+              name: 'Split',
+              position: { x: 250, y: 150 },
+              config: {},
+              style: { width: 80, height: 80, borderRadius: 0 },
+            },
+            {
+              id: 'sp-3',
+              type: 'TASK',
+              name: 'Charge Card',
+              position: { x: 450, y: 80 },
+              config: { gateway: 'stripe' },
+              style: { width: 140, height: 60, borderRadius: 8 },
+            },
+            {
+              id: 'sp-4',
+              type: 'TASK',
+              name: 'Send Receipt',
+              position: { x: 450, y: 240 },
+              config: { template: 'receipt_email' },
+              style: { width: 140, height: 60, borderRadius: 8 },
+            },
+            {
+              id: 'sp-5',
+              type: 'EXIT',
+              name: 'Done',
+              position: { x: 680, y: 150 },
+              config: {},
+              style: { width: 120, height: 50, borderRadius: 25 },
+            },
+          ],
+          edges: [
+            { id: 'se1-2', source: 'sp-1', target: 'sp-2' },
+            { id: 'se2-3', source: 'sp-2', target: 'sp-3' },
+            { id: 'se2-4', source: 'sp-2', target: 'sp-4' },
+            { id: 'se3-5', source: 'sp-3', target: 'sp-5' },
+            { id: 'se4-5', source: 'sp-4', target: 'sp-5' },
+          ],
+        },
+      },
+    ],
+  },
+  {
+    id: 'proc-2',
+    name: 'User Onboarding',
+    processFlow: {
+      nodes: [
+        {
+          id: 'uo-1',
+          type: 'ENTRY',
+          name: 'Register',
+          position: { x: 50, y: 150 },
+          config: { trigger: 'signup' },
+          style: { width: 120, height: 50, borderRadius: 25 },
+        },
+        {
+          id: 'uo-2',
+          type: 'TASK',
+          name: 'Send Welcome Email',
+          position: { x: 280, y: 150 },
+          config: { template: 'welcome' },
+          style: { width: 180, height: 60, borderRadius: 8 },
+        },
+        {
+          id: 'uo-3',
+          type: 'EXIT',
+          name: 'Complete',
+          position: { x: 550, y: 150 },
+          config: {},
+          style: { width: 120, height: 50, borderRadius: 25 },
+        },
+      ],
+      edges: [
+        { id: 'ue1-2', source: 'uo-1', target: 'uo-2' },
+        { id: 'ue2-3', source: 'uo-2', target: 'uo-3' },
+      ],
+    },
+  },
+];
